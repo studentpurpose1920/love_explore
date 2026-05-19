@@ -1,0 +1,54 @@
+body {
+  margin: 0;
+  overflow: hidden;
+}
+
+.controls {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+}
+
+canvas {
+  position: absolute;
+}
+svg {
+  position: absolute;
+  display: none;
+}
+h1 {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Arial', 'Courier New', monospace;
+  font-size: 72px;
+  font-weight: bold;
+  color: #ff1493;
+  z-index: 1;
+  text-shadow: 0 0 20px rgba(255, 20, 147, 0.8), 0 0 40px rgba(238, 82, 130, 0.6);
+  letter-spacing: 3px;
+  animation: heartPulse 1.5s ease-in-out infinite, textFloat 3s ease-in-out infinite;
+  margin: 0;
+}
+
+@keyframes heartPulse {
+  0%, 100% {
+    text-shadow: 0 0 20px rgba(255, 20, 147, 0.8), 0 0 40px rgba(238, 82, 130, 0.6);
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    text-shadow: 0 0 30px rgba(255, 20, 147, 1), 0 0 60px rgba(238, 82, 130, 0.8);
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+}
+
+@keyframes textFloat {
+  0%, 100% {
+    transform: translate(-50%, -50%);
+  }
+  50% {
+    transform: translate(-50%, -60%);
+  }
+}

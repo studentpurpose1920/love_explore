@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Love Relation</title>
+
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family: Arial, sans-serif;
+    }
+
+    body{
+        overflow:hidden;
+        height:100vh;
+        background: linear-gradient(135deg,#ff4d6d,#ff758f,#ff8fa3);
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        position:relative;
+    }
+
+    /* Floating Hearts */
+    .heart{
+        position:absolute;
+        color:#fff;
+        font-size:22px;
+        animation: floatDown linear infinite;
+        opacity:0.8;
+    }
+
+    @keyframes floatDown{
+        0%{
+            transform: translateY(-120px) rotate(0deg);
+            opacity:0;
+        }
+        20%{
+            opacity:1;
+        }
+        100%{
+            transform: translateY(110vh) rotate(360deg);
+            opacity:0;
+        }
+    }
+
+    /* Center Card */
+    .love-box{
+        position:relative;
+        z-index:10;
+        width:90%;
+        max-width:500px;
+        background: rgba(255,255,255,0.15);
+        backdrop-filter: blur(10px);
+        border-radius:25px;
+        padding:40px 30px;
+        text-align:center;
+        box-shadow:0 8px 25px rgba(0,0,0,0.25);
+        border:1px solid rgba(255,255,255,0.3);
+    }
+
+    .title{
+        color:white;
+        font-size:38px;
+        margin-bottom:20px;
+        animation:pulse 2s infinite;
+    }
+
+    .bio{
+        color:white;
+        font-size:20px;
+        line-height:1.8;
+        margin-bottom:35px;
+    }
+
+    @keyframes pulse{
+        0%{transform:scale(1);}
+        50%{transform:scale(1.08);}
+        100%{transform:scale(1);}
+    }
+
+    .btn{
+        padding:14px 35px;
+        border:none;
+        border-radius:40px;
+        background:white;
+        color:#ff3366;
+        font-size:18px;
+        font-weight:bold;
+        cursor:pointer;
+        transition:0.4s;
+        box-shadow:0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .btn:hover{
+        transform:scale(1.08);
+        background:#ffe5ec;
+    }
+</style>
+</head>
+
+<body>
+
+<!-- Floating Hearts -->
+<script>
+for(let i=0;i<45;i++){
+    let heart=document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="❤";
+
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.animationDuration=(8 + Math.random()*10)+"s";
+    heart.style.fontSize=(15 + Math.random()*30)+"px";
+    heart.style.animationDelay=Math.random()*5+"s";
+
+    document.body.appendChild(heart);
+}
+</script>
+
+<!-- Love Content -->
+<div class="love-box">
+
+    <div class="title">❤A Beautiful Story That Started With You 💖❤</div>
+
+    <div class="bio">
+        “Since the day you entered my life, everything started feeling different.
+Ordinary moments turned into beautiful memories, and simple conversations became my favorite part of the day.your messages instantly make everything better.
+I don’t need a perfect world anymore, because being with you already feels perfect to me.
+You are not just someone I love… you are the reason behind my happiest smiles, my softest feelings, and the peace my heart was searching for.
+And honestly, if my heart had a favorite place, it would always be with you ❤️✨”
+    </div>
+
+    <button class="btn" onclick="goHeartPage()">
+        click here ❤
+    </button>
+
+</div>
+
+<script>
+function goHeartPage(){
+    window.location.href = "heart.html";
+}
+</script>
+
+</body>
+</html>
